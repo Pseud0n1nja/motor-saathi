@@ -113,6 +113,9 @@ const EN_MARK = new Set(norm([
   'how', 'much', 'long', 'turn', 'off', 'for', 'and', 'is', 'it', 'when', 'full', 'morning', 'evening', 'at',
   'yesterday', 'night', 'last', 'status', 'okay', 'what', 'did', 'was', 'motor', 'tank', 'well', 'low',
 ]));
+// English words a Hindi or Marathi speaker uses all the time ("2 hours", "okay",
+// "motor"). On their own they are not enough to switch Saathi to English.
+const EN_WEAK = new Set(norm(['start', 'stop', 'please', 'hour', 'hours', 'minute', 'minutes', 'yes', 'no', 'okay', 'motor', 'tank', 'full', 'off', 'water', 'level', 'well', 'low']));
 const EN_LOAN_DEV = new Set(norm(['ऑन', 'ऑफ', 'मोटर', 'टैंक', 'फुल', 'लेवल', 'स्टार्ट', 'स्टॉप', 'लाइट', 'लाईट', 'पंप', 'ओके', 'करंट']));
 
 // ---------- helpers ----------
@@ -207,22 +210,25 @@ export function detectLanguage(text, fallback = 'hi') {
   const raw = String(text || '');
   if (/[਀-੿]/.test(raw)) return { lang: 'pa', mixed: /[a-z]/i.test(raw) };
   const tokens = normalize(raw).split(' ');
-  let mr = 0; let hi = 0; let en = 0; let loan = 0;
+  let mr = 0; let hi = 0; let en = 0; let enStrong = 0; let loan = 0;
   for (let i = 0; i < tokens.length; i++) {
     const t = tokens[i];
     const pair = i + 1 < tokens.length ? `${t} ${tokens[i + 1]}` : '';
     if (MR_MARK.has(t) || MR_MARK.has(pair)) mr++;
     if (HI_MARK.has(t)) hi++;
-    if (EN_MARK.has(t)) en++;
+    if (EN_MARK.has(t)) { en++; if (!EN_WEAK.has(t)) enStrong++; }
     if (EN_LOAN_DEV.has(t)) loan++;
   }
   const hasDev = /[ऀ-ॿ]/.test(raw);
   const hasLatin = /[a-z]/i.test(raw);
   let lang = fallback;
-  if (!hasDev && en > Math.max(mr, hi)) lang = 'en';
+  // Switch to English only on real English ("start the motor"), not on a
+  // number and a unit ("2 hours") that the recogniser wrote in English.
+  const englishEnough = enStrong > 0 || en >= 3;
+  if (!hasDev && englishEnough && en > Math.max(mr, hi)) lang = 'en';
   else if (mr > 0 && mr >= hi) lang = 'mr';
   else if (hi > 0) lang = 'hi';
-  else if (en > 0 && !hasDev) lang = 'en';
+  else if (englishEnough && !hasDev) lang = 'en';
   const mixed = lang !== 'en' && (en > 0 || loan > 0 || (hasDev && hasLatin));
   return { lang, mixed };
 }

@@ -116,3 +116,11 @@ test('language detection', () => {
   assert.equal(detectLanguage('stop the motor').lang, 'en');
   assert.equal(detectLanguage('ਮੋਟਰ ਚਲਾ').lang, 'pa');
 });
+
+test('a number and a unit in English does not switch a Hindi farmer to English', () => {
+  assert.equal(understand('2 hours', { lang: 'hi' }).lang, 'hi');
+  assert.equal(understand('2 hours', { lang: 'hi' }).duration_min, 120);
+  assert.equal(understand('okay', { lang: 'mr' }).lang, 'mr');
+  assert.equal(understand('Start the motor for 45 minutes', { lang: 'hi' }).lang, 'en');
+  assert.equal(understand('how long did it run last night', { lang: 'hi' }).lang, 'en');
+});

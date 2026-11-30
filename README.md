@@ -25,7 +25,7 @@ npm install
 npm start
 ```
 
-Run the tests (37 tests covering the parser, the dialog flow, the server and the romanizer):
+Run the tests (38 tests covering the parser, the dialog flow, the server and the romanizer):
 
 ```bash
 npm test

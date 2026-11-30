@@ -128,4 +128,4 @@ All of them are optional. See `.env.example`.
 - Pitch deck: `deck/MotorSaathi_PitchDeck.pdf`
 - Demo video script: `deck/demo_video_script.md`
 
-MIT licence.
+MIT licence (see `LICENSE`).

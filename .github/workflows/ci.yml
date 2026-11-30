@@ -1,0 +1,35 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+
+  docker-compose-up:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start exactly like the judges do (no .env, no keys)
+        run: docker compose up -d --build
+      - name: Main screen loads on port 3000
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:3000/ | grep -q "Motor Saathi"; then echo "app is up"; break; fi
+            sleep 2
+          done
+          curl -fsS http://localhost:3000/ | grep -q "Motor Saathi"
+          curl -fsS http://localhost:3000/js/app.js > /dev/null
+          curl -fsS http://localhost:3000/api/config | tee /dev/stderr | grep -q '"llm":false'
+      - name: Logs
+        if: always()
+        run: docker compose logs

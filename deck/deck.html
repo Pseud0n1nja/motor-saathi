@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motor Saathi – Pitch Deck</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  :root{
+    --ink:#14231b; --muted:#4f5f56; --soft:#eef3ee; --line:#d5dfd7;
+    --green:#1f6b45; --green2:#2f8a5b; --saffron:#e07a1f; --cream:#fbfaf6; --red:#b3392f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--cream);color:var(--ink);
+    font-family:-apple-system,"Helvetica Neue","Segoe UI",Arial,"Kohinoor Devanagari","Noto Sans Devanagari",sans-serif;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .slide{width:1280px;height:720px;padding:52px 64px 44px;position:relative;overflow:hidden;
+    page-break-after:always;break-after:page;background:var(--cream)}
+  .slide:last-child{page-break-after:auto;break-after:auto}
+  .kicker{font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--saffron);font-weight:700;margin-bottom:10px}
+  h1{font-size:40px;line-height:1.12;font-weight:750;letter-spacing:-.01em;margin-bottom:22px;max-width:1080px}
+  h2{font-size:19px;font-weight:700;margin-bottom:8px;color:var(--green)}
+  p,li{font-size:17px;line-height:1.45;color:var(--ink)}
+  .muted{color:var(--muted)}
+  ul{padding-left:20px} li{margin-bottom:6px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .card.g{background:var(--soft)}
+  .big{font-size:40px;font-weight:800;color:var(--green);line-height:1.05}
+  .big.s{color:var(--saffron)}
+  .lbl{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.35}
+  .src{position:absolute;left:64px;right:64px;bottom:18px;font-size:11px;color:#7a877f;line-height:1.35}
+  .pg{position:absolute;right:30px;top:24px;font-size:12px;color:#9aa69e}
+  .brand{position:absolute;left:64px;top:22px;font-size:12px;color:#9aa69e;letter-spacing:.02em}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{background:var(--green);color:#fff;text-align:left;padding:8px 10px;font-weight:650}
+  td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35;background:#fff}
+  tr:nth-child(even) td{background:#f7faf7}
+  .hi{font-style:italic;color:var(--green)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--green);margin-right:6px}
+  .tag.o{background:#fdeedf;color:#a4520c}
+  .step{display:grid;grid-template-columns:34px 1fr;gap:12px;margin-bottom:9px;align-items:start}
+  .num{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .step p{font-size:18px;line-height:1.42}
+  .step{margin-bottom:20px}
+  .en{display:block;font-size:14px;color:var(--muted);font-style:normal;margin-top:2px}
+  .quote{border-left:4px solid var(--saffron);padding:8px 16px;font-size:20px;line-height:1.4;background:#fff;border-radius:0 10px 10px 0}
+  /* title */
+  .title{background:linear-gradient(135deg,#123d28 0%,#1f6b45 60%,#2f8a5b 100%);color:#fff;padding:80px 80px}
+  .title *{color:#fff}
+  .title h1{font-size:68px;margin-bottom:14px}
+  .title .sub{font-size:26px;line-height:1.35;max-width:900px;opacity:.95}
+  .title .hindi{font-size:30px;margin:34px 0 30px;color:#ffd9b0}
+  .title .meta{font-size:16px;opacity:.85;line-height:1.6}
+</style>
+</head>
+<body>
+
+<!-- 1 TITLE -->
+<section class="slide title">
+  <div class="kicker" style="color:#ffd9b0">Build for Bharat · Round 2 · Theme: Livelihoods and small business</div>
+  <h1>Motor Saathi</h1>
+  <p class="sub">A voice agent that lets small farmers run their irrigation pump by talking on a phone call, in Hindi, Marathi or the mix they actually speak.</p>
+  <p class="hindi">"Bijli aa gayi hai. Motor chalu karun?"<br><span style="font-size:20px;color:#fff;opacity:.85">"Power is here. Shall I start the motor?" – Saathi calls the farmer, the farmer answers from bed.</span></p>
+  <p class="meta">Team: Arpit Kumar (affiliation: ________)<br>Working prototype: web app, starts with <b>docker compose up</b> on port 3000, no API keys needed.</p>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide">
+  <div class="brand">MOTOR SAATHI</div><div class="pg">2</div>
+  <div class="kicker">The problem</div>
+  <h1>Farm power comes at 2 AM. So does the walk to the pump.</h1>
+  <div class="grid2">
+    <div>
+      <p>Most farm feeders get 3-phase power for 8 hours a day on rotation: some days in daytime, other days at night. The farmer waits up, walks to the field in the dark to switch on the motor, then walks back to check the well and the phases. Sometimes twice a night, most nights of the rabi and summer season.</p>
+      <p style="margin-top:14px">When a phase drops or the well runs dry, the motor keeps running and burns out. Short power windows are wasted because nobody reached the pump in time.</p>
+      <p style="margin-top:14px">Existing GSM motor starters use keypad menus and missed-call codes ("press 1 to start"). They cannot take a real instruction like <span class="hi">"run it for an hour and a half, stop if the well gets low, call me if the power goes."</span></p>
+    </div>
+    <div class="grid2" style="gap:16px;align-content:start">
+      <div class="card"><div class="big">2.1 crore</div><div class="lbl">agricultural pumpsets in India, mostly electric</div></div>
+      <div class="card"><div class="big s">8 hrs</div><div class="lbl">rotational day/night 3-phase farm supply (MSEDCL schedule)</div></div>
+      <div class="card"><div class="big">~58,000</div><div class="lbl">snakebite deaths a year in India, mostly rural farm workers</div></div>
+      <div class="card"><div class="big s">₹5–15k</div><div class="lbl">to rewind a burnt motor, plus about a week without water mid-crop</div></div>
+    </div>
+  </div>
+  <div class="src">Sources: Ministry of Power figure via Down To Earth / CSE (21 million+ agricultural pumpsets); MSEDCL AG load-management schedule letters 2026 (8 h 3-phase supply, day or night on rotation); Suraweera et al., eLife 2020, Million Death Study (~58,000 snakebite deaths/yr); rewinding cost from local repair-shop range (estimate).</div>
+</section>
+
+<!-- 3 WHO / HOW MANY -->
+<section class="slide">
+  <div class="brand">MOTOR SAATHI</div><div class="pg">3</div>
+  <div class="kicker">Who it is for, and how many</div>
+  <h1>Small and marginal farmers who run a grid-powered pump on rotating or night supply</h1>
+  <div class="grid3">
+    <div class="card"><span class="tag">TAM</span><div class="big" style="margin-top:10px">2.1 crore</div><div class="lbl">agricultural pumps in India. Each one is a farm family and usually one person who does the night walk.</div></div>
+    <div class="card"><span class="tag">SAM</span><div class="big" style="margin-top:10px">~45 lakh</div><div class="lbl">agricultural power consumers in Maharashtra alone, on 8-hour rotational day/night supply. Similar rotation in Karnataka, Telangana, Rajasthan, Punjab.</div></div>
+    <div class="card"><span class="tag o">SOM, 3 years</span><div class="big s" style="margin-top:10px">1 lakh pumps</div><div class="lbl">about 5 lakh people in those households, starting with a 500-pump pilot in Marathwada.</div></div>
+  </div>
+  <div class="grid2" style="margin-top:24px">
+    <div>
+      <h2>Primary user: the farmer</h2>
+      <p>35–60 years old, may not read, uses a basic feature phone. Speaks Hindi, Marathi or Punjabi with a rural accent, mixed with English words like motor, light, tank, on and off.</p>
+    </div>
+    <div>
+      <h2>Second circle: everyone else in the family</h2>
+      <p>Women, elderly parents and hired workers who cannot run the pump today without a night walk or a keypad menu. With Saathi, anyone who can speak can irrigate.</p>
+    </div>
+  </div>
+  <div class="src">Sources: Ministry of Power via Down To Earth / CSE (21 million+ pumps); MSEDCL annual administration reports / press (about 45 lakh agricultural consumers in Maharashtra). SOM and household size are our planning estimates (about 5 people per farm household).</div>
+</section>
+
+<!-- 4 WHY VOICE -->
+<section class="slide">
+  <div class="brand">MOTOR SAATHI</div><div class="pg">4</div>
+  <div class="kicker">Why voice-first</div>
+  <h1>At 2 AM in a field, speaking is the only interface that works</h1>
+  <div class="grid2">
+    <div>
+      <ul>
+        <li><b>It is dark and hands are muddy.</b> No one is reading a screen or tapping menus.</li>
+        <li><b>The user may not read.</b> Many pump owners and most family members never touch a keypad menu.</li>
+        <li><b>The phone is a ₹1,200 feature phone on 2G.</b> No app, no data, no WhatsApp. A normal phone call is the one channel every farmer already uses.</li>
+        <li><b>The instruction has conditions.</b> "Unless", "until", "if the well gets low", "call me if the power goes". Voice carries this naturally; keypad codes cannot.</li>
+        <li><b>The machine calls the human.</b> Saathi rings the farmer when power arrives or a fault happens. The farmer only has to answer and talk.</li>
+      </ul>
+    </div>
+    <div>
+      <table>
+        <tr><th></th><th>Walk to pump</th><th>GSM keypad starter</th><th>Motor Saathi (voice)</th></tr>
+        <tr><td><b>Night trip</b></td><td>Every time</td><td>Often, to check</td><td>None</td></tr>
+        <tr><td><b>Conditional instruction</b></td><td>In person</td><td>No</td><td>Yes, in one sentence</td></tr>
+        <tr><td><b>Who can use it</b></td><td>Whoever walks</td><td>Owner who knows codes</td><td>Anyone who can speak</td></tr>
+        <tr><td><b>Fault protection</b></td><td>None</td><td>Some models</td><td>Stops first, then calls and explains</td></tr>
+        <tr><td><b>Language</b></td><td>–</td><td>Fixed menu</td><td>Hindi, Marathi, English, mixed</td></tr>
+      </table>
+      <p class="muted" style="margin-top:14px;font-size:15px">Voice is not a feature on top of an app. It is the whole interface.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 HOW A CALL WORKS -->
+<section class="slide">
+  <div class="brand">MOTOR SAATHI</div><div class="pg">5</div>
+  <div class="kicker">Solution · how a call works</div>
+  <h1 style="margin-bottom:16px">Eight steps, all by voice</h1>
+  <div class="grid2" style="gap:36px">
+    <div>
+      <div class="step"><div class="num">1</div><p><b>Power arrives.</b> Saathi calls: <span class="hi">"Bijli aa gayi hai. Motor chalu karun?"</span><span class="en">"Power is here. Shall I start the motor?"</span></p></div>
+      <div class="step"><div class="num">2</div><p><b>Farmer instructs.</b> <span class="hi">"Haan, dedh ghanta chala de, paani kam ho toh band kar dena."</span> <span class="en">"Yes, run it 1.5 hours, stop if the water gets low." Parsed to: start, 90 min, stop if well low.</span></p></div>
+      <div class="step"><div class="num">3</div><p><b>Read-back.</b> <span class="hi">"Theek hai, dedh ghanta chalayenge, paani kam hua toh band kar denge. Sahi hai?"</span><span class="en">Saathi repeats the plan and asks "Is that right?"</span></p></div>
+      <div class="step"><div class="num">4</div><p><b>Confirm.</b> "Haan / ho / hanji / ok" starts the motor. "Nahi, do ghante" updates the plan and reads it back again.</p></div>
+    </div>
+    <div>
+      <div class="step"><div class="num">5</div><p><b>Finish.</b> At time up Saathi stops the motor and calls: <span class="hi">"Dedh ghanta ho gaya, motor band kar di."</span><span class="en">"1.5 hours done, motor stopped."</span></p></div>
+      <div class="step"><div class="num">6</div><p><b>Fault.</b> Phase drop, voltage under 180 V or well under 15%: stop first, then call: <span class="hi">"Ek phase chala gaya, isliye motor band kar di taaki jale nahi."</span><span class="en">"A phase dropped, so I stopped the motor so it doesn't burn."</span></p></div>
+      <div class="step"><div class="num">7</div><p><b>Status any time.</b> <span class="hi">"Kal raat kitna chala?"</span> gets a one-sentence answer with numbers.</p></div>
+      <div class="step"><div class="num">8</div><p><b>Scheduling and habits.</b> <span class="hi">"Subah paanch baje chalana"</span> or <span class="hi">"roz ki tarah"</span> (same as every day) repeats the usual run.</p></div>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:4px;font-size:16px">Every reply is at most two sentences, spoken aloud in the language mix the farmer used. Marathi example: <span class="hi">"Motor chalu kar, paani kami jhala tar band kar"</span> gets a Marathi reply.</p>
+</section>
+
+<!-- 6 WHAT IS BUILT -->
+<section class="slide">
+  <div class="brand">MOTOR SAATHI</div><div class="pg">6</div>
+  <div class="kicker">What we built for Round 2 · and what comes next</div>
+  <h1>A working prototype of the full voice flow, with the pump simulated</h1>
+  <div class="grid2">
+    <div class="card">
+      <h2>Built and running today</h2>
+      <ul>
+        <li><b>Phone screen:</b> feature-phone call view, hold-to-talk mic, live transcript with detected language and confidence on every farmer line.</li>
+        <li><b>Pump panel:</b> power, R/Y/B phases, voltage, well level, motor, runtime and event log. Buttons for Power arrives, Phase drops, Well low, Voltage dip, Power cut. Background-noise selector. Time runs fast (1 s = 1 pump minute).</li>
+        <li><b>Voice in / out:</b> browser speech recognition (hi-IN, mr-IN, en-IN) and browser speech synthesis. No key needed.</li>
+        <li><b>Understanding:</b> our on-device parser for Hindi, Marathi and English, in Devanagari or Roman script, code-mixed. Optional Claude fallback when unsure; without a key the app shows "key not set" and keeps working.</li>
+        <li><b>Sample-utterance buttons</b> so anyone can run the flow without a microphone.</li>
+        <li><b>Runs anywhere:</b> small Node server, <b>docker compose up</b>, port 3000.</li>
+      </ul>
+    </div>
+    <div class="card g">
+      <h2>Roadmap (not built yet)</h2>
+      <ul>
+        <li><b>Real phone calls:</b> telephony IVR (Exotel / Twilio / Plivo) so it works on any 2G feature phone, inbound and outbound.</li>
+        <li><b>Indian-language speech:</b> Sarvam or Bhashini STT/TTS for dialect accuracy on phone-quality audio.</li>
+        <li><b>Retrofit box</b> on the existing starter: ESP32-class controller, GSM modem, current/voltage/phase sensing, dry-run probe, under ₹4,000.</li>
+        <li><b>Hardware safety cutoffs</b> that never depend on the network, the cloud or the AI.</li>
+        <li><b>Pump-house speaker</b> for family members and workers.</li>
+        <li><b>Field pilot:</b> 500 pumps in Marathwada against 500 control pumps.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7 NOISE / ACCENTS -->
+<section class="slide">
+  <div class="brand">MOTOR SAATHI</div><div class="pg">7</div>
+  <div class="kicker">When things go wrong</div>
+  <h1>Noise, accents, mixed languages and misheard input</h1>
+  <table>
+    <tr><th style="width:22%">Situation</th><th>What Saathi does</th></tr>
+    <tr><td><b>Background noise</b></td><td>Confidence below 0.6: it does not act. It asks one targeted question for the missing piece, such as <span class="hi">"Kitni der chalaun?"</span>, never a generic "please repeat".</td></tr>
+    <tr><td><b>Accents and dialect words</b></td><td>Many variants map to one intent: "chalu kar", "chala de", "suru kar", "on kar" mean start; "band kar", "ruk ja", "off kar" mean stop. Devanagari and Roman spellings both work.</td></tr>
+    <tr><td><b>Mixed languages</b></td><td>Language is detected on every turn and never locked in. Replies mirror the speaker: a Marathi-English sentence gets a Marathi reply.</td></tr>
+    <tr><td><b>Misheard numbers</b></td><td>Duration and time are always read back before starting, so "dedh" (1.5) heard as "das" (10) is caught by the farmer.</td></tr>
+    <tr><td><b>Repeated misses</b></td><td>Two misses: switch to yes/no questions (<span class="hi">"Ek ghanta chalaun? Haan ya nahi boliye."</span>). Three misses: keypad fallback, 1 to start, 2 to stop.</td></tr>
+    <tr><td><b>Silence</b></td><td>8 seconds of silence: ask once more, then end the call, log "No answer" and leave the motor off.</td></tr>
+    <tr><td><b>Interruptions and contradictions</b></td><td>The farmer can talk over Saathi and it stops speaking and listens. "Chala de… nahi ruk ja": the last instruction wins and is read back.</td></tr>
+  </table>
+</section>
+
+<!-- 8 SAFETY -->
+<section class="slide">
+  <div class="brand">MOTOR SAATHI</div><div class="pg">8</div>
+  <div class="kicker">Safety design</div>
+  <h1>Starting is careful. Stopping is instant.</h1>
+  <div class="grid3">
+    <div class="card"><h2>Start needs confirmation</h2><p>Every start and scheduled run needs a spoken "haan" (or keypad 1) after a full read-back of duration and stop conditions; a restart after a fault needs its own "haan". A misheard word can never start a motor on its own. Only a run cut short by a power cut resumes by itself, and Saathi calls to say so.</p></div>
+    <div class="card"><h2>Stop needs nothing</h2><p>"Band kar", a fault or a timer end stops the motor immediately, with no confirmation. Saathi then calls to explain what happened and asks whether to restart when the fault clears.</p></div>
+    <div class="card"><h2>Safety lives in the box</h2><p>In the production device, phase-loss, low-voltage and dry-run cutoffs run on the controller itself, so they work with no network, no cloud and no AI. Voice is the control layer, not the safety layer.</p></div>
+  </div>
+  <div class="quote" style="margin-top:28px">Fault thresholds in the prototype: phase drop, voltage below 180 V, or well level below 15% stop the motor at once. Every decision is logged with transcript, language, confidence, parsed intent and action taken.</div>
+</section>
+
+<!-- 9 ARCHITECTURE -->
+<section class="slide">
+  <div class="brand">MOTOR SAATHI</div><div class="pg">9</div>
+  <div class="kicker">How it is built</div>
+  <h1>One dialog engine, swappable voice providers</h1>
+  <div class="grid2">
+    <div class="card">
+      <h2>Prototype pipeline (today)</h2>
+      <p><b>Mic</b> → browser speech recognition (hi-IN / mr-IN / en-IN, with alternatives and confidence) → <b>on-device parser</b> (intent, duration, time, stop conditions, language) → optional <b>Claude</b> fallback if parser confidence is low and a key is set → <b>dialog state machine</b> (offer, ask duration, confirm start, confirm schedule, confirm restart) → <b>pump simulator</b> → reply text → browser speech synthesis.</p>
+    </div>
+    <div class="card g">
+      <h2>Production pipeline (roadmap)</h2>
+      <p><b>Farmer's phone</b> (any 2G phone) ⇄ <b>telephony provider</b> (IVR / media stream) ⇄ <b>Indian-language STT and TTS</b> (Sarvam or Bhashini) ⇄ <b>same parser and dialog engine</b> ⇄ <b>retrofit box</b> over GSM (sensing, relay control, local safety cutoffs).</p>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:22px">
+    <div><h2>Provider-agnostic</h2><p>STT, TTS, LLM and telephony sit behind adapters, so a provider can be swapped without touching the dialog logic.</p></div>
+    <div><h2>Cheap by design</h2><p>Most turns are handled by our own parser. Replies are short templates, so they can be cached or pre-recorded instead of synthesised every time.</p></div>
+    <div><h2>Runs without keys</h2><p>The prototype starts and runs its full core flow with no API key. Claude is optional; without a key the UI shows "key not set".</p></div>
+  </div>
+</section>
+
+<!-- 10 DEPENDENCIES -->
+<section class="slide">
+  <div class="brand">MOTOR SAATHI</div><div class="pg">10</div>
+  <div class="kicker">What we depend on</div>
+  <h1 style="margin-bottom:14px">Third-party dependencies, their cost, and what happens if they fail</h1>
+  <table style="font-size:12.8px">
+    <tr><th style="width:15%">Component</th><th style="width:17%">Provider</th><th style="width:17%">Cost (approx.)</th><th style="width:21%">Risk</th><th>If it gets costly or stops working</th></tr>
+    <tr><td><b>Speech-to-text (prototype)</b></td><td>Browser Web Speech API (Chrome)</td><td>Free, no key</td><td>Chrome-only; sends audio to Google; behaviour can change</td><td>Typed input and sample buttons still run the full flow; production moves to Sarvam/Bhashini</td></tr>
+    <tr><td><b>Speech-to-text (production)</b></td><td>Sarvam AI; Bhashini (Govt of India)</td><td>Sarvam about ₹30 per hour of audio; Bhashini free for public-interest use</td><td>Price rise, rate limits, outage, dialect gaps</td><td>Adapter swaps provider; Bhashini as backup; keypad (DTMF) always works</td></tr>
+    <tr><td><b>Text-to-speech</b></td><td>Browser speechSynthesis (prototype); Sarvam / Bhashini TTS (production)</td><td>Free (prototype); pay per character (production)</td><td>Voice quality, cost per call</td><td>About 30 fixed reply templates can be pre-recorded once in each language: near-zero ongoing cost</td></tr>
+    <tr><td><b>Language understanding</b></td><td>Our own on-device parser; Claude (Anthropic API), optional</td><td>Parser free; Claude pay per token, a few paise per fallback turn</td><td>API cost, latency, outage, key not set</td><td>Parser handles the core flow alone; LLM is only a fallback for unclear sentences</td></tr>
+    <tr><td><b>Phone calls</b></td><td>Exotel / Twilio / Plivo</td><td>Indicatively ₹0.8–1.5 per minute, 60-second pulses</td><td>Price rises, TRAI/DLT rules for automated outbound calls</td><td>Multi-provider; calls kept under one pulse; missed-call / SMS alert fallback</td></tr>
+    <tr><td><b>Box connectivity</b></td><td>M2M SIM (Airtel / Jio / Vi)</td><td>About ₹20–30 per month</td><td>No signal at the pump house</td><td>Safety cutoffs run locally; external antenna; store-and-forward logs</td></tr>
+    <tr><td><b>Hosting</b></td><td>Any cloud or VPS, Docker</td><td>A few rupees per pump per month at scale</td><td>Low</td><td>Container is portable across providers</td></tr>
+    <tr><td><b>Hardware parts</b></td><td>ESP32-class MCU, GSM modem, sensors</td><td>Box under ₹4,000 target</td><td>Component price and supply swings</td><td>Multiple vendors; design around commodity parts</td></tr>
+  </table>
+  <div class="src">Sources: sarvam.ai/api-pricing (STT ₹30/hour of audio); developer.exotel.com billing docs (60-second pulse billing); third-party comparisons (edesy.in) for indicative per-minute rates. SIM, hosting, TTS and LLM costs are our estimates.</div>
+</section>
+
+<!-- 11 BUSINESS MODEL -->
+<section class="slide">
+  <div class="brand">MOTOR SAATHI</div><div class="pg">11</div>
+  <div class="kicker">Business model</div>
+  <h1>Pay once for the box, ₹99 a month for the voice</h1>
+  <div class="grid2">
+    <div>
+      <h2>Revenue</h2>
+      <ul>
+        <li><b>Retrofit box:</b> under ₹4,000, payable in instalments through FPOs or rural lenders. One saved motor rewind (₹5,000–15,000) pays for it.</li>
+        <li><b>Subscription:</b> ₹99 per month for calls, voice control and fault alerts. First month free.</li>
+        <li><b>Data, with farmer consent (later):</b> pump runtime, power-supply windows and groundwater behaviour per farm. Useful to DISCOMs (feeder quality), crop and pump insurers, and agri-lenders (irrigation as a credit signal).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Monthly cost per pump (estimate, at pilot scale)</h2>
+      <table style="font-size:14px">
+        <tr><th>Item</th><th>Assumption</th><th>₹ / month</th></tr>
+        <tr><td>Telephony</td><td>~30 short calls, ~1 min each</td><td>25–45</td></tr>
+        <tr><td>Speech-to-text</td><td>~10 min of farmer audio</td><td>~5</td></tr>
+        <tr><td>Text-to-speech</td><td>Mostly cached templates</td><td>~2</td></tr>
+        <tr><td>LLM fallback</td><td>Only unclear turns</td><td>~2</td></tr>
+        <tr><td>Box SIM</td><td>M2M data plan</td><td>20–30</td></tr>
+        <tr><td>Hosting</td><td>Shared cloud</td><td>~5</td></tr>
+        <tr><td><b>Total</b></td><td></td><td><b>~60–90</b></td></tr>
+      </table>
+      <p class="muted" style="font-size:14px;margin-top:10px">Margin is thin at ₹99 during the pilot. It improves with volume telephony rates, shorter calls, more on-device handling, and data revenue.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 GTM -->
+<section class="slide">
+  <div class="brand">MOTOR SAATHI</div><div class="pg">12</div>
+  <div class="kicker">Go-to-market and launch plan</div>
+  <h1>Reach farmers through the people they already trust with their motor</h1>
+  <div class="grid2">
+    <div>
+      <h2>Channels</h2>
+      <ul>
+        <li><b>Motor rewinding shops and village electricians:</b> they see every burnt motor. They install the box and earn a fee per install plus a referral share.</li>
+        <li><b>Pump and starter dealers:</b> bundle the box with new motors and starters.</li>
+        <li><b>FPOs and KVKs:</b> group demos, group buying and instalment finance.</li>
+        <li><b>Gram panchayat meetings and weekly haats:</b> live demo where the box calls a farmer's own phone.</li>
+        <li><b>Word of mouth:</b> the call itself is the demo. No smartphone, app or WhatsApp needed.</li>
+        <li><b>DISCOM and state-scheme partnerships:</b> MSEDCL load management, PM-KUSUM solar pumps.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Milestones</h2>
+      <table style="font-size:14px">
+        <tr><th style="width:26%">When</th><th>What</th></tr>
+        <tr><td>Round 3</td><td>Telephony calls, Sarvam/Bhashini speech, first box prototype on a real starter</td></tr>
+        <tr><td>Months 1–2</td><td>20-pump field test in one Marathwada village with a local electrician</td></tr>
+        <tr><td>Months 3–6</td><td>500-pump pilot across 10 villages, against 500 matched control pumps, 90 days</td></tr>
+        <tr><td>Year 1–2</td><td>10,000 pumps across Marathwada and Vidarbha; DISCOM and lender partnerships</td></tr>
+        <tr><td>Year 3</td><td>1 lakh pumps across Maharashtra, Karnataka and Telangana; solar pumps added</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 13 IMPACT METRICS -->
+<section class="slide">
+  <div class="brand">MOTOR SAATHI</div><div class="pg">13</div>
+  <div class="kicker">How we'll know it worked</div>
+  <h1>Pilot targets: 90 days, 500 pumps, against 500 matched control pumps</h1>
+  <div class="grid3" style="gap:18px">
+    <div class="card"><div class="big">−80%</div><div class="lbl">night field trips per farmer per week (diaries and phone surveys)</div></div>
+    <div class="card"><div class="big">0</div><div class="lbl">motor burnouts from dry running or single-phasing in the pilot group, versus the control group</div></div>
+    <div class="card"><div class="big">85%</div><div class="lbl">of calls end in the right action with no keypad fallback; zero motors started without confirmation</div></div>
+    <div class="card"><div class="big s">70%</div><div class="lbl">of pumps still controlled by voice every week at day 90</div></div>
+    <div class="card"><div class="big s">40%</div><div class="lbl">of farmers keep paying ₹99 a month after the free first month</div></div>
+    <div class="card"><div class="big s">−15%</div><div class="lbl">pump-hours per acre for the same crop, from device logs</div></div>
+  </div>
+  <p style="margin-top:22px"><b>If night trips and weekly voice use both miss, the idea hasn't worked, whatever else hits.</b></p>
+</section>
+
+<!-- 14 RISKS -->
+<section class="slide">
+  <div class="brand">MOTOR SAATHI</div><div class="pg">14</div>
+  <div class="kicker">Risks, stated honestly</div>
+  <h1>The biggest risk is trust at 2 AM</h1>
+  <table>
+    <tr><th style="width:24%">Risk</th><th>Mitigation</th></tr>
+    <tr><td><b>Trust and safety</b></td><td>Farmers hand us a motor worth a season's income. Stops and fault cutoffs run on the box even without network or AI; every start needs a spoken read-back; installs go through local electricians farmers already trust.</td></tr>
+    <tr><td><b>Dialect accuracy on phone audio</b></td><td>Read-back before any action, targeted clarifying questions, yes/no and keypad fallbacks; collect consented pilot audio to improve the parser and provider models.</td></tr>
+    <tr><td><b>No signal at the pump house</b></td><td>Local safety logic; external antenna; SMS and missed-call fallbacks; logs sync when signal returns.</td></tr>
+    <tr><td><b>Provider cost or outage</b></td><td>Adapters for STT, TTS, LLM and telephony; on-device parser does most of the work; cached voice templates.</td></tr>
+    <tr><td><b>Daytime solar supply shrinks the night problem</b></td><td>States are moving farms to daytime solar feeders. Motor protection, scheduling, remote control and farm data still matter, and solar pumps are a second market.</td></tr>
+    <tr><td><b>Installation and regulation</b></td><td>Box sits beside the existing starter, installed by licensed electricians; follow TRAI/DLT rules for automated calls.</td></tr>
+  </table>
+</section>
+
+<!-- 15 TEAM / ASK -->
+<section class="slide">
+  <div class="brand">MOTOR SAATHI</div><div class="pg">15</div>
+  <div class="kicker">Team and ask</div>
+  <h1>Motor Saathi gives farmers their nights back</h1>
+  <div class="grid2">
+    <div class="card">
+      <h2>Team</h2>
+      <p><b>Arpit Kumar</b><br>Affiliation: ________</p>
+      <p class="muted" style="margin-top:12px">Built the Round 2 prototype: voice dialog engine, Hindi/Marathi/English parser, pump simulator and Docker setup.</p>
+    </div>
+    <div class="card g">
+      <h2>What we need next</h2>
+      <ul>
+        <li>Introductions to FPOs, KVKs and village electricians in Marathwada for the 20-pump field test.</li>
+        <li>Telephony and Indian-language speech credits (Sarvam / Bhashini) for real phone calls.</li>
+        <li>Hardware mentorship for the retrofit box and safety certification.</li>
+        <li>A DISCOM or state-agency contact to co-design the pilot.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote" style="margin-top:26px">Try it: <b>docker compose up</b>, open http://localhost:3000, press <b>Power arrives</b>, and answer Saathi by voice or with the sample buttons.</div>
+</section>
+
+</body>
+</html>

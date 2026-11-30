@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motor Saathi</title>
+  <meta name="description" content="Run your farm pump by talking. A voice agent for Indian farmers in Hindi, Marathi and English.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%230f766e'/><path d='M20 36c4-10 20-10 24 0' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/><circle cx='32' cy='24' r='5' fill='white'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◉</span>
+      <div>
+        <h1>Motor Saathi <span class="dev">मोटर साथी</span></h1>
+        <p class="tag">Run your farm pump by talking. No app, no typing.</p>
+      </div>
+    </div>
+    <div class="status-pills">
+      <span class="pill" id="pill-stt" title="Speech recognition">Mic: checking…</span>
+      <span class="pill" id="pill-tts" title="Speech output">Voice: checking…</span>
+      <span class="pill" id="pill-llm" title="Claude fallback for unclear speech">Claude: checking…</span>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <main class="grid">
+    <!-- ============ PHONE ============ -->
+    <section class="phone-col" aria-label="Farmer's phone">
+      <div class="phone">
+        <div class="phone-top">
+          <span class="speaker-slit"></span>
+        </div>
+        <div class="screen">
+          <div class="call-bar">
+            <span class="call-dot" id="call-dot"></span>
+            <span id="call-status">No call</span>
+            <span class="call-timer" id="call-timer"></span>
+          </div>
+          <div class="caller">
+            <div class="avatar" aria-hidden="true">MS</div>
+            <div>
+              <div class="caller-name">Motor Saathi</div>
+              <div class="caller-sub" id="caller-sub">Pump 1 · Ramesh's farm, Beed</div>
+            </div>
+          </div>
+          <div class="transcript" id="transcript" aria-live="polite">
+            <p class="hint">Press <b>Power arrives</b> in the pump panel. Saathi will call the farmer, just like at 2 AM in the field. Answer by holding the mic button and speaking Hindi, Marathi or English.</p>
+          </div>
+          <div class="interim" id="interim"></div>
+        </div>
+        <div class="phone-controls">
+          <button class="mic" id="mic" aria-label="Tap or hold to talk">
+            <span class="mic-icon" aria-hidden="true">🎙</span>
+            <span class="mic-label" id="mic-label">Tap or hold to talk</span>
+          </button>
+          <div class="call-buttons">
+            <button class="btn-call" id="btn-call" title="Farmer calls Saathi">📞 Call Saathi</button>
+            <button class="btn-hang" id="btn-hang" title="End call">End call</button>
+          </div>
+          <div class="keypad" id="keypad" hidden>
+            <p class="keypad-hint">Keypad fallback</p>
+            <div class="keys">
+              <button data-key="1">1<small>चालू</small></button>
+              <button data-key="2">2<small>बंद</small></button>
+              <button data-key="3">3</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-settings">
+        <label>Farmer speaks
+          <select id="lang">
+            <option value="hi">Hindi (hi-IN)</option>
+            <option value="mr">Marathi (mr-IN)</option>
+            <option value="en">English (en-IN)</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="auto-listen" checked> Hands-free (listen after Saathi speaks)</label>
+        <label class="check"><input type="checkbox" id="mute"> Mute Saathi's voice</label>
+      </div>
+    </section>
+
+    <!-- ============ PUMP ============ -->
+    <section class="pump-col" aria-label="Pump house">
+      <div class="card pump-card">
+        <div class="card-head">
+          <h2>Pump house <span class="muted">(simulated)</span></h2>
+          <div class="clock" id="clock">1:40 AM</div>
+        </div>
+
+        <div class="meters">
+          <div class="meter">
+            <div class="meter-label">Grid power</div>
+            <div class="big" id="m-power">OFF</div>
+          </div>
+          <div class="meter">
+            <div class="meter-label">Phases</div>
+            <div class="phases">
+              <span class="ph" id="ph-R">R</span><span class="ph" id="ph-Y">Y</span><span class="ph" id="ph-B">B</span>
+            </div>
+          </div>
+          <div class="meter">
+            <div class="meter-label">Voltage</div>
+            <div class="big" id="m-volt">0 V</div>
+          </div>
+          <div class="meter">
+            <div class="meter-label">Motor</div>
+            <div class="big motor" id="m-motor">OFF</div>
+          </div>
+        </div>
+
+        <div class="levels">
+          <div class="level">
+            <div class="level-top"><span>Well level</span><b id="well-pct">72%</b></div>
+            <div class="bar"><div class="fill well" id="well-bar"></div><div class="cut" title="Dry-run cutoff 15%"></div></div>
+          </div>
+          <div class="level">
+            <div class="level-top"><span>Farm tank</span><b id="tank-pct">35%</b></div>
+            <div class="bar"><div class="fill tank" id="tank-bar"></div></div>
+          </div>
+          <div class="runtime">
+            <div><span class="meter-label">Running for</span> <b id="ran">0 min</b></div>
+            <div><span class="meter-label">Left</span> <b id="left">–</b></div>
+            <div><span class="meter-label">Plan</span> <b id="plan">–</b></div>
+          </div>
+        </div>
+
+        <div class="events">
+          <p class="section-label">What happens at the pump</p>
+          <div class="event-buttons">
+            <button class="ev primary" id="ev-power">⚡ Power arrives</button>
+            <button class="ev" id="ev-phase">Phase drops</button>
+            <button class="ev" id="ev-volt">Voltage dip</button>
+            <button class="ev" id="ev-well">Well low</button>
+            <button class="ev" id="ev-cut">Power cut</button>
+            <button class="ev ok" id="ev-fix">Supply fixed</button>
+          </div>
+          <div class="noise-row">
+            <label>Background noise
+              <select id="noise">
+                <option value="none">None</option>
+                <option value="pump">Pump hum</option>
+                <option value="wind">Wind</option>
+                <option value="tractor">Tractor</option>
+              </select>
+            </label>
+            <label class="speed">Speed <select id="speed"><option value="1000">1 s = 1 pump min</option><option value="250">4× faster</option><option value="60">Fast-forward</option></select></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="section-label">No mic? Try sample lines (they go through the same pipeline)</p>
+        <div class="samples" id="samples"></div>
+        <form class="type-row" id="type-form">
+          <input id="type-input" placeholder="Or type what the farmer says… e.g. dedh ghanta chala de" autocomplete="off">
+          <button type="submit">Say</button>
+        </form>
+      </div>
+
+      <div class="two">
+        <div class="card">
+          <p class="section-label">Last understanding (intent JSON)</p>
+          <pre class="json" id="json">{}</pre>
+        </div>
+        <div class="card">
+          <p class="section-label">Event log</p>
+          <ol class="log" id="log"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Prototype: voice runs in the browser (Web Speech API, works best in Chrome or Edge). In the field, the same agent answers a normal phone call on any feature phone and drives a retrofit box on the pump starter. Safety cutoffs never depend on the voice layer.
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -33,32 +33,42 @@ export function listenOnce({ lang = 'hi', timeoutMs = 8000, onInterim = () => {}
     let settled = false;
     let heardSomething = false;
     let finalResult = null;
+    let lastInterim = '';
     const finish = (val) => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
+      clearTimeout(hangTimer);
       if (activeRec === rec) activeRec = null;
       resolve(val);
     };
     const timer = setTimeout(() => { try { rec.stop(); } catch { /* already stopped */ } if (!heardSomething) finish({ silence: true }); }, timeoutMs);
+    // If the recogniser hangs after hearing speech, don't leave the farmer waiting.
+    let hangTimer = null;
+    const armHang = () => { clearTimeout(hangTimer); hangTimer = setTimeout(() => { try { rec.stop(); } catch { /* ignore */ } setTimeout(() => finish(finalResult || fromInterim() || { silence: true }), 800); }, 4000); };
     rec.onresult = (e) => {
       heardSomething = true;
       clearTimeout(timer);
+      armHang();
       const res = e.results[e.results.length - 1];
       if (res.isFinal) {
         const alts = Array.from(res).map((a) => ({ text: a.transcript.trim(), confidence: a.confidence }));
         finalResult = { text: alts[0].text, confidence: alts[0].confidence, alternatives: alts };
         finish(finalResult);
       } else {
+        lastInterim = res[0].transcript.trim();
         onInterim(res[0].transcript);
       }
     };
     rec.onerror = (e) => {
-      if (e.error === 'no-speech') finish({ silence: true });
+      if (e.error === 'no-speech') finish(fromInterim() || { silence: true });
       else if (e.error === 'aborted') finish({ aborted: true });
       else finish({ error: e.error });
     };
-    rec.onend = () => finish(finalResult || (heardSomething ? { silence: true } : { silence: true }));
+    // Some Chrome builds end without marking a result final. Use what was on
+    // screen rather than dropping it (confidence 0 = unknown).
+    const fromInterim = () => (lastInterim ? { text: lastInterim, confidence: 0, alternatives: [], interim: true } : null);
+    rec.onend = () => finish(finalResult || fromInterim() || { silence: true });
     try { rec.start(); } catch (err) { finish({ error: String(err) }); }
   });
 }

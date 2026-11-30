@@ -21,7 +21,9 @@ const store = {
 
 const pump = new PumpSim();
 const saved = store.get('motor-saathi-memory', {});
-const dialog = new Dialog(pump, { lang: saved.lang || 'hi', memory: { usual_min: saved.usual_min || 90 } });
+// Every page load starts in Hindi (the "Farmer speaks" default); within a
+// session Saathi follows the language the farmer uses.
+const dialog = new Dialog(pump, { lang: 'hi', memory: { usual_min: saved.usual_min || 90 } });
 let llmAvailable = false;
 let chain = Promise.resolve();
 let callStartedAt = null;
@@ -160,7 +162,7 @@ async function perform(actions) {
         wantListen = false;
         setCall('ended');
         logEvent('Call ended', 'call');
-        store.set('motor-saathi-memory', { lang: dialog.lang, usual_min: dialog.memory.usual_min });
+        store.set('motor-saathi-memory', { usual_min: dialog.memory.usual_min });
         break;
       case 'log':
         if (a.kind === 'turn') {
@@ -192,7 +194,9 @@ async function listenTurn(auto) {
   document.body.classList.add('listening');
   $('mic-label').textContent = 'Listening…';
   $('interim').textContent = '';
-  const res = await listenOnce({ lang: dialog.lang, onInterim: (t) => { $('interim').textContent = t; } });
+  // The mic listens in the language picked under "Farmer speaks"; replies still
+  // follow whatever language the farmer actually used.
+  const res = await listenOnce({ lang: $('lang').value || 'hi', onInterim: (t) => { $('interim').textContent = t; } });
   document.body.classList.remove('listening');
   $('mic-label').textContent = 'Tap or hold to talk';
   $('interim').textContent = '';
@@ -210,6 +214,7 @@ async function listenTurn(auto) {
     }
     return;
   }
+  logEvent(`Mic heard: "${res.text}" (speech confidence ${res.confidence ? res.confidence.toFixed(2) : 'n/a'})`);
   await handleUtterance(res.text, res.confidence, {});
 }
 
@@ -324,7 +329,7 @@ function wire() {
     speakAsFarmer(v, 0.93, { sample: true });
   };
 
-  $('lang').value = dialog.lang;
+  $('lang').value = 'hi';
   $('lang').onchange = () => { dialog.lang = $('lang').value; logEvent(`Farmer language set to ${LANG_NAME[dialog.lang]}`); };
   $('noise').onchange = () => {
     const v = $('noise').value;

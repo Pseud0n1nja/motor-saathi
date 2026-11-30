@@ -82,7 +82,7 @@ const NUMBERS = Object.fromEntries(Object.entries({
 }).map(([k, v]) => [normalize(k), v]));
 
 const FRACTIONS = Object.fromEntries(Object.entries({
-  dedh: 1.5, derh: 1.5, did: 1.5, deed: 1.5, डेढ: 1.5, दीड: 1.5, dhai: 2.5, adhai: 2.5, adich: 2.5,
+  dedh: 1.5, derh: 1.5, did: 1.5, deed: 1.5, डेढ: 1.5, देढ: 1.5, दीड: 1.5, dhai: 2.5, adhai: 2.5, adich: 2.5,
   ढाई: 2.5, अडीच: 2.5, aadha: 0.5, adha: 0.5, ardha: 0.5, half: 0.5, आधा: 0.5, अर्धा: 0.5, pauna: 0.75, पौना: 0.75,
 }).map(([k, v]) => [normalize(k), v]));
 const MOD_ADD = Object.fromEntries(Object.entries({

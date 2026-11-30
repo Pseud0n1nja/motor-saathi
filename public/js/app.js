@@ -6,7 +6,7 @@ import { Dialog } from './dialog.js';
 import { understand } from './nlu.js';
 import {
   voiceSupport, listenOnce, stopListening, finishListening, isListening,
-  speak, stopSpeaking, ring, setNoise, pickVoice,
+  speak, stopSpeaking, ring, setNoise, pickVoice, warmUpVoice,
 } from './voice.js';
 
 const $ = (id) => document.getElementById(id);
@@ -347,6 +347,20 @@ async function checkCapabilities() {
     $('pill-tts').textContent = voiceSupport.tts ? (v ? `Voice: ${v.lang}` : 'Voice: default') : 'Voice: off';
     $('pill-tts').className = `pill ${voiceSupport.tts ? 'ok' : 'warn'}`;
   }, 800);
+  // Browsers only allow speech after a click, so test the Hindi voice on the
+  // first one. If it can't read Devanagari, Saathi speaks romanized Hindi.
+  if (voiceSupport.tts) {
+    document.addEventListener('pointerdown', () => {
+      warmUpVoice('hi').then((ok) => {
+        if (ok === false) {
+          const v = pickVoice('hi');
+          $('pill-tts').textContent = `Voice: ${v?.lang || 'hi'} (romanized)`;
+          $('pill-tts').title = `${v?.name || 'This voice'} can't read Devanagari, so Saathi speaks romanized Hindi/Marathi. The transcript keeps the original script.`;
+          logEvent('Hindi voice skips Devanagari: speaking romanized Hindi instead', 'warn');
+        }
+      });
+    }, { once: true, capture: true });
+  }
   try {
     const r = await fetch('api/config');
     const j = await r.json();

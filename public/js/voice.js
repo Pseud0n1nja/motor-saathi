@@ -2,6 +2,8 @@
 // (speechSynthesis), a phone ring, and a field-noise generator.
 // All of it is built into Chrome/Edge — no API key needed.
 
+import { hasDevanagari, romanize } from './translit.js';
+
 const LOCALES = { hi: 'hi-IN', mr: 'mr-IN', en: 'en-IN', pa: 'pa-IN' };
 const SR = typeof window !== 'undefined' ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
 
@@ -91,11 +93,60 @@ export function pickVoice(lang) {
     || (lang === 'en' ? voices.find((v) => v.lang?.startsWith('en')) : byLocale('hi-IN')) || null;
 }
 
+// Some voices are listed as Hindi but skip Devanagari and say nothing (seen
+// with macOS "Lekha" in recent Chrome). Check each voice once with a quiet
+// test phrase: a real reading of it takes about a second, a skipped one a
+// fraction of that. Voices that fail get romanized text instead.
+const PROBE_TEXT = 'बिजली आ गई है';
+const PROBE_MIN_MS = 450;
+const devanagariOk = new Map();   // voice name → true | false
+const probes = new Map();         // voice name → Promise<boolean | null>
+
+function probeDevanagari(voice) {
+  if (!voice || !voiceSupport.tts) return Promise.resolve(null);
+  if (devanagariOk.has(voice.name)) return Promise.resolve(devanagariOk.get(voice.name));
+  if (probes.has(voice.name)) return probes.get(voice.name);
+  const p = new Promise((resolve) => {
+    const u = new SpeechSynthesisUtterance(PROBE_TEXT);
+    u.voice = voice;
+    u.lang = voice.lang;
+    u.volume = 0.01;
+    let started = 0;
+    let settled = false;
+    const done = (ok) => {
+      if (settled) return;
+      settled = true;
+      probes.delete(voice.name);
+      if (ok !== null) devanagariOk.set(voice.name, ok);
+      resolve(ok);
+    };
+    u.onstart = () => { started = performance.now(); };
+    u.onend = () => done(started ? performance.now() - started >= PROBE_MIN_MS : null);
+    u.onerror = () => done(null);   // not allowed yet / interrupted: try again later
+    setTimeout(() => done(started ? true : null), 3000);
+    window.speechSynthesis.speak(u);
+  });
+  probes.set(voice.name, p);
+  return p;
+}
+
+/** Check the Hindi voice early (call from a click), so the first reply isn't delayed. */
+export function warmUpVoice(lang = 'hi') {
+  return probeDevanagari(pickVoice(lang));
+}
+
 export function speak(text, lang = 'hi', { muted = false } = {}) {
+  if (muted || !voiceSupport.tts || !text) return new Promise((r) => setTimeout(r, muted ? 300 : 0));
+  const v = pickVoice(lang);
+  if (v && hasDevanagari(text)) {
+    return probeDevanagari(v).then((ok) => say(ok === false ? romanize(text) : text, v, lang));
+  }
+  return say(text, v, lang);
+}
+
+function say(text, v, lang) {
   return new Promise((resolve) => {
-    if (muted || !voiceSupport.tts || !text) { setTimeout(resolve, muted ? 300 : 0); return; }
     const u = new SpeechSynthesisUtterance(text);
-    const v = pickVoice(lang);
     if (v) u.voice = v;
     u.lang = v?.lang || LOCALES[lang] || 'hi-IN';
     u.rate = 0.95;

@@ -25,7 +25,7 @@ npm install
 npm start
 ```
 
-Run the tests (35 tests covering the parser, the dialog flow and the server):
+Run the tests (37 tests covering the parser, the dialog flow, the server and the romanizer):
 
 ```bash
 npm test
@@ -121,6 +121,7 @@ All of them are optional. See `.env.example`.
 
 - Speech recognition uses the browser's built-in engine. It works best in Chrome or Edge and needs an internet connection there.
 - Many desktops have no Marathi voice installed, so Saathi reads Marathi replies with a Hindi voice (the script is the same).
+- Some Hindi voices skip Devanagari text and say nothing (seen with the macOS "Lekha" voice in recent Chrome). Saathi checks the voice once on your first click; if it fails, it speaks romanized Hindi/Marathi instead and the Voice pill shows "(romanized)". The transcript keeps the original script.
 - Punjabi (Gurmukhi) speech is detected, but the replies are in Hindi for now.
 
 ## Pitch deck and demo
